@@ -1,0 +1,7 @@
+# Ignore original full-length and ALAC source files
+*.m4a
+.DS_Store
+
+# Original untrimmed tracks in root
+Beck*.mp3
+Steely*.mp3

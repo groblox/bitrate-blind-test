@@ -1,0 +1,29 @@
+{
+  "songs": [
+    {
+      "name": "Beck — Morning",
+      "folder": "tracks/Beck%20-%20Morning",
+      "bitrates": [
+        { "value": 64, "file": "64.mp3", "label": "64", "unit": "kbps" },
+        { "value": 96, "file": "96.mp3", "label": "96", "unit": "kbps" },
+        { "value": 128, "file": "128.mp3", "label": "128", "unit": "kbps" },
+        { "value": 256, "file": "256.mp3", "label": "256", "unit": "kbps" },
+        { "value": 320, "file": "320.mp3", "label": "320", "unit": "kbps" },
+        { "value": 900, "file": "900.flac", "label": "Lossless", "unit": "" }
+      ]
+    },
+    {
+      "name": "Steely Dan — Aja",
+      "folder": "tracks/Steely%20Dan%20-%20Aja",
+      "bitrates": [
+        { "value": 64, "file": "64.mp3", "label": "64", "unit": "kbps" },
+        { "value": 96, "file": "96.mp3", "label": "96", "unit": "kbps" },
+        { "value": 128, "file": "128.mp3", "label": "128", "unit": "kbps" },
+        { "value": 192, "file": "192.mp3", "label": "192", "unit": "kbps" },
+        { "value": 256, "file": "256.mp3", "label": "256", "unit": "kbps" },
+        { "value": 320, "file": "320.mp3", "label": "320", "unit": "kbps" },
+        { "value": 900, "file": "900.flac", "label": "Lossless", "unit": "" }
+      ]
+    }
+  ]
+}

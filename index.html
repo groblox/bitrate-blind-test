@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Bitrate Blind Test</title>
+  <meta name="description" content="Test your ears — can you tell the difference between audio bitrates?">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Welcome Screen -->
+    <section id="welcome-screen" class="screen active">
+      <div class="hero-glow"></div>
+      <div class="welcome-content">
+        <div class="logo-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="url(#grad1)" stroke-width="3" />
+            <circle cx="32" cy="32" r="18" stroke="url(#grad1)" stroke-width="2" opacity="0.6" />
+            <circle cx="32" cy="32" r="8" fill="url(#grad1)" />
+            <path d="M32 4 L32 12" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" />
+            <path d="M32 52 L32 60" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" />
+            <path d="M4 32 L12 32" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" />
+            <path d="M52 32 L60 32" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="64" y2="64">
+                <stop offset="0%" stop-color="#a78bfa" />
+                <stop offset="100%" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Bitrate Blind Test</h1>
+        <p class="subtitle">Can your ears tell 64kbps from lossless? Put them to the test.</p>
+        <div class="track-list-preview">
+          <!-- Auto-populated by JS from tracks/ directory -->
+          <div class="track-preview-item" id="loading-indicator"
+            style="justify-content: center; color: var(--text-muted);">
+            Scanning tracks…
+          </div>
+        </div>
+        <div class="disclaimer-card">
+          <div class="disclaimer-header">
+            <svg class="disclaimer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>Know your hardware limits</span>
+          </div>
+          <p class="disclaimer-text">Bluetooth audio is compressed before it reaches your ears. If you're using wireless headphones, you may not hear differences above these ceilings:</p>
+          <table class="bitrate-table">
+            <thead>
+              <tr><th>Device</th><th>Max Bitrate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AirPods (1st / 2nd / 3rd gen)</td><td>~256 kbps (AAC)</td></tr>
+              <tr><td>AirPods 4</td><td>~256 kbps (AAC)</td></tr>
+              <tr><td>AirPods Pro (1st / 2nd gen)</td><td>~256 kbps (AAC)</td></tr>
+              <tr><td>AirPods Max (Bluetooth)</td><td>~256 kbps (AAC)</td></tr>
+              <tr><td>AirPods Max (USB-C wired)</td><td>~24-bit / 48 kHz</td></tr>
+            </tbody>
+          </table>
+          <p class="disclaimer-tip">For best results, use wired headphones or speakers.</p>
+        </div>
+        <button id="start-btn" class="btn-primary">
+          <span>Start Test</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen">
+      <div class="game-header">
+        <div class="progress-info">
+          <span id="round-label">Round 1</span>
+          <span id="round-counter">1 / 13</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <div class="song-info-card">
+          <div class="song-icon">♫</div>
+          <h2 id="song-title">Beck — Morning</h2>
+          <p class="song-instruction">Listen and guess the bitrate</p>
+        </div>
+
+        <!-- Custom Audio Player -->
+        <div class="player-card">
+          <button id="play-btn" class="play-button" aria-label="Play/Pause">
+            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21" />
+            </svg>
+            <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <rect x="5" y="3" width="4" height="18" />
+              <rect x="15" y="3" width="4" height="18" />
+            </svg>
+          </button>
+          <div class="player-controls">
+            <div class="time-display">
+              <span id="current-time">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+            <div class="seek-bar-container" id="seek-container">
+              <div class="seek-bar-bg">
+                <div class="seek-bar-progress" id="seek-progress"></div>
+              </div>
+              <input type="range" id="seek-slider" class="seek-slider" min="0" max="1000" value="0" aria-label="Seek">
+            </div>
+          </div>
+          <div class="volume-control">
+            <svg class="volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="80"
+              aria-label="Volume">
+          </div>
+        </div>
+
+        <!-- Multiple Choice Answers -->
+        <div class="choices-section">
+          <p class="choices-label">What bitrate is this?</p>
+          <div class="choices-grid" id="choices-grid">
+            <!-- Choices injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="screen">
+      <div class="results-content">
+        <div class="score-hero">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" />
+              <circle id="score-ring-fill" cx="60" cy="60" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+                stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                transform="rotate(-90 60 60)" />
+              <defs>
+                <linearGradient id="scoreGrad" x1="0" y1="0" x2="120" y2="120">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#6366f1" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-text">
+              <span id="score-value">0</span>
+              <span class="score-label">correct</span>
+            </div>
+          </div>
+          <h2>Test Complete!</h2>
+          <p id="score-summary" class="score-summary"></p>
+        </div>
+
+        <div class="results-breakdown" id="results-breakdown">
+          <!-- Filled by JS -->
+        </div>
+
+        <button id="restart-btn" class="btn-primary">
+          <span>Try Again</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <audio id="audio-player" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+
+</html>
